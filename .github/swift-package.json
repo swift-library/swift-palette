@@ -1,0 +1,20 @@
+{
+  "compilers": [
+    { "name": "macos-26-xcode-26.6", "runner": "macos-26", "xcode": "26.6" }
+  ],
+  "platforms": {
+    "linux": [
+      {
+        "name": "linux-swift-6.3",
+        "image": "swift:6.3.3-noble@sha256:c2f3ac2eb806ce43f68859c3d52bd3bb1cfc88672fb3a948b76e136d98e39278"
+      }
+    ],
+    "apple": [
+      { "name": "ios", "platform": "iOS", "scheme": "swift-palette-Package", "test": true },
+      { "name": "tvos", "platform": "tvOS", "scheme": "swift-palette-Package", "test": false },
+      { "name": "watchos", "platform": "watchOS", "scheme": "swift-palette-Package", "test": false },
+      { "name": "visionos", "platform": "visionOS", "scheme": "swift-palette-Package", "test": false }
+    ]
+  },
+  "docs": { "targets": ["PaletteCore", "PaletteQuantizer"] }
+}

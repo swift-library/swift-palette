@@ -1,0 +1,22 @@
+name: Release
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    uses: swift-library/github-workflows/.github/workflows/swift-package.yml@99e86dba7d2d69b8a002efc72a06420b4d02ce8f
+    with:
+      full_validation: true
+  release:
+    needs: validate
+    permissions:
+      contents: write
+    uses: swift-library/github-workflows/.github/workflows/swift-package-release.yml@99e86dba7d2d69b8a002efc72a06420b4d02ce8f
+    with:
+      tag: ${{ github.ref_name }}
+      accepted_commit: ${{ github.sha }}

@@ -1,127 +1,126 @@
+<div align="center">
 
-# ImageUtils
+<h1 align="center">swift-palette</h1>
 
-[![Travis CI](https://img.shields.io/travis/0xxd0/ImageUtils.svg)](https://www.travis-ci.org/0xxd0/ImageUtils)
-![CocoaPods](https://img.shields.io/cocoapods/v/ImageUtils.svg)
-[![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat)](https://github.com/0xxd0/ImageUtils)
-[![SPM compatible](https://img.shields.io/badge/SPM-compatible-4BC51D.svg?style=flat)](https://github.com/0xxd0/ImageUtils)
-![](https://img.shields.io/github/repo-size/0xxd0/ImageUtils.svg)
-[![Join the chat at https://gitter.im/0xxd0/ImageUtils](https://badges.gitter.im/0xxd0/ImageUtils.svg)](https://gitter.im/0xxd0/ImageUtils?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+<p align="center">
+  Perceptual color spaces (OKLab/OKLCH, CAM16-HCT), CSS Color 4 gamut mapping, WCAG/APCA contrast, 50–950 tonal scales, and RGBA image palette quantization in pure Swift.
+</p>
 
-An elegant image utils & toolbox framework in pure Swift.
+<p align="center">
+  <a href="https://github.com/swift-library/swift-palette/actions/workflows/ci.yml"><img src="https://github.com/swift-library/swift-palette/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Swift-6.3%2B-F05138?style=flat" alt="Swift 6.3+">
+  <img src="https://img.shields.io/badge/platforms-iOS%2018%2B%20%7C%20macOS%2015%2B%20%7C%20tvOS%2018%2B%20%7C%20watchOS%2011%2B%20%7C%20visionOS%202%2B%20%7C%20Linux-lightgrey?style=flat" alt="Platforms: iOS 18+ | macOS 15+ | tvOS 18+ | watchOS 11+ | visionOS 2+ | Linux">
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat" alt="License: Apache-2.0 WITH Swift-exception"></a>
+</p>
 
-- [Features](#features)
-- [Requirement](#requirement)
-- [Installation](#installation)
-- [Usage](#usage)
-- [License](#license)
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#quick-look">Quick look</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#requirements">Requirements</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#contributing">Contributing</a> ·
+  <a href="#license">License</a>
+</p>
 
-## Features
- 1. vImage based blur
- 2. Android Palette in Swift
- 3. Quartz2D drawing
+</div>
 
-## Requirement
+## Overview
 
-![platform](https://img.shields.io/badge/platform-iOS%20%7C%20macOS%20%7C%20tvOS%20%7C%20watchOS-ed523f.svg) ![language](https://img.shields.io/github/languages/top/0xxd0/ImageUtils.svg?colorB=ed523f) ![Swift Version](https://img.shields.io/badge/Swift-3.2%20%7C%204.0-ed523f.svg) ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/0xxd0/ImageUtils.svg?colorB=ed523f)
+`swift-palette` provides two zero-dependency Swift 6 libraries:
 
-#### Required
-- Xcode 9.0+
-- iOS 8.0+ | macOS 10.10+ | tvOS 9.0+ | watchOS 2.0+
-- Swift 3.2+
+- **`PaletteCore`**: Bidirectional conversions across sRGB, linear sRGB, Display-P3, CIE XYZ (D65), OKLab, OKLCH, and CAM16-HCT; W3C CSS Color 4 Local MINDE binary-search chroma gamut mapping for sRGB and Display-P3; perceptually uniform interpolation; 50–950 tonal scales in OKLCH (default) or HCT; and WCAG 2.1 plus APCA W3 0.0.98G-4g contrast evaluation with readable foreground selection.
+- **`PaletteQuantizer`**: Deterministic dominant-color extraction from raw RGBA8888 pixel buffers (`RGBABuffer`) using bounded O(1) grid downsampling, Xiaolin Wu 3D moment histogram quantization, OKLab WSMeans refinement, and six semantic swatches (`vibrant`, `darkVibrant`, `lightVibrant`, `muted`, `darkMuted`, `lightMuted`).
 
-## Installation
+Both modules are strictly `Sendable`, value-typed, and free of Foundation, CoreGraphics, UIKit, and AppKit dependencies. See the [architecture guide](Documentation/Architecture/README.md) for mathematical definitions, error budgets, invariants, and resource limits.
 
-### CocoaPods 
-
-> ⚠️ Comming soon, you can use the master branch of the repository for now.
-
-```ruby
-target '<#Your Target#>' do
-    pod 'ImageUtils', :git => 'https://github.com/0xxd0/ImageUtils.git'
-end
-```
-
-***
-
-[CocoaPods](http://cocoapods.org) CocoaPods is a dependency manager for Swift and Objective-C Cocoa projects. It has over 41 thousand libraries and is used in over 3 million apps. CocoaPods can help you scale your projects elegantly. 
-
-#### Install Cocoapods
-
-```bash
-$ gem install cocoapods
-```
-
-#### Integrate ImageUtils
-
-With CocoaPods, specify ImageUtils in your `Podfile`:
-
-```ruby
-source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '8.0'
-use_frameworks!
-
-target '<#Your Target#>' do
-    pod 'ImageUtils', '~> 0.0.1'
-end
-```
-
-run pod install:
-
-```bash
-$ pod install
-```
-
-### Carthage
-
-[Carthage](https://github.com/Carthage/Carthage) builds your dependencies and provides you with binary frameworks, but you retain full control over your project structure and setup. Carthage does not automatically modify your project files or your build settings.
-
-#### Install Carthage 
-
-```shell
-$ brew update
-$ brew install carthage
-```
-
-#### Integrate ImageUtils
-
-Add following to Cartfile:
-
-```
-github "0xxd0/ImageUtils" ~> 0.0.1
-```
-
-### Swift Package Manager
-
-The [Swift Package Manager](https://swift.org/package-manager/) is a tool for managing the distribution of Swift code. It’s integrated with the Swift build system to automate the process of downloading, compiling, and linking dependencies.
-
-⚠️ SPM only support macOS or Linux. 
-
-#### Integrate ImageUtils
+## Quick look
 
 ```swift
-// Package.swift
-// swift-tools-version:3.0
+import PaletteCore
+import PaletteQuantizer
 
-let package = Package(
-    name: "<#Your Target#>",
-    dependencies: [
-        // ···
-        .Package(url: "https://github.com/0xxd0/ImageUtils.git", majorVersion: 0)
-        // ···
-    ]
-)
+let brand = try SRGBColor(hex: "#3B82F6")
+let scale = brand.scale50to950()
+let accent = scale[.s600]
+let text = Contrast.bestReadableForeground(on: accent)
+let lc = Contrast.apca(text: text, background: accent)
 ```
 
-### Manually
+## Install
 
-Download zip or clone repo and integrate into your project manually.
+Add the package and the products you need to `Package.swift`:
+
+```swift
+dependencies: [
+  .package(
+    url: "https://github.com/swift-library/swift-palette.git",
+    branch: "master"
+  ),
+],
+targets: [
+  .target(
+    name: "YourTarget",
+    dependencies: [
+      .product(name: "PaletteCore", package: "swift-palette"),
+      .product(name: "PaletteQuantizer", package: "swift-palette"),
+    ]
+  ),
+]
+```
+
+> [!NOTE]
+> `swift-palette` currently tracks `master` ahead of its first tagged release.
 
 ## Usage
 
-Clone the project and see the **`Spotlight.playground`** for detail usage.
+### Convert color spaces and generate tonal scales
+
+```swift
+import PaletteCore
+
+let seed = try SRGBColor(hex: "#6750A4")
+let oklch = seed.oklch
+let hct = seed.hct
+
+let oklchScale = seed.scale50to950()               // Default: .oklch(gamut: .srgb)
+let hctScale = seed.scale50to950(in: .hct)         // Constant-contrast CAM16-HCT tonal scale
+let mapped = oklch.gamutMapped(to: .displayP3)
+```
+
+### Extract dominant colors and semantic swatches
+
+```swift
+import PaletteCore
+import PaletteQuantizer
+
+let buffer = try RGBABuffer(width: 16, height: 16, bytes: rgbaBytes)
+let palette = ImagePalette.extract(from: buffer)
+
+let primary = palette.vibrant?.color ?? palette.dominantColors.first?.color
+```
+
+## Requirements
+
+- Swift 6.3 or later (`swiftLanguageModes: [.v6]`)
+- iOS 18+, macOS 15+, tvOS 18+, watchOS 11+, visionOS 2+, and Linux
+
+CI builds and tests on macOS, iOS, and Linux, and validates builds on tvOS, watchOS, and visionOS, as declared in [`.github/swift-package.json`](.github/swift-package.json). See the [release reference](Documentation/Reference/Release.md) for compatibility and maintenance rules.
+
+## Documentation
+
+- [Documentation index](Documentation/README.md)
+- [Architecture](Documentation/Architecture/README.md): public API, color-space math, gamut mapping, contrast formulas, and quantization budgets.
+- [PaletteCore module](Sources/PaletteCore/PaletteCore.docc/PaletteCore.md): color spaces, tonal scales, and contrast API reference.
+- [PaletteQuantizer module](Sources/PaletteQuantizer/PaletteQuantizer.docc/PaletteQuantizer.md): RGBA quantization and semantic swatch API reference.
+- [Release](Documentation/Reference/Release.md): release facts and mechanics; version rules are in VERSIONING.
+- [Changelog](CHANGELOG.md)
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and run its [local validation commands](CONTRIBUTING.md#local-validation) before submitting changes. Report vulnerabilities through the [private reporting route](https://github.com/swift-library/.github/blob/master/SECURITY.md). This project follows the [code of conduct](https://github.com/swift-library/.github/blob/master/CODE_OF_CONDUCT.md).
 
 ## License
-[![license](https://img.shields.io/github/license/0xxd0/ImageUtils.svg?colorA=24292e&colorB=24292e&style=flat)](https://github.com/0xxd0/ImageUtils/blob/master/LICENSE)
 
-This project is released under the **MIT License**.
+`swift-palette` is available under the [Apache License 2.0 with the Swift Runtime Library Exception](LICENSE.txt). See [NOTICE](NOTICE) for attribution.

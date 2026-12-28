@@ -1,0 +1,14 @@
+name: Source policy
+on:
+  push:
+    branches: [master]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  policy:
+    uses: swift-library/github-workflows/.github/workflows/policy.yml@99e86dba7d2d69b8a002efc72a06420b4d02ce8f

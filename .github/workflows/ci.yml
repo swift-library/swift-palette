@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    uses: swift-library/github-workflows/.github/workflows/swift-package.yml@99e86dba7d2d69b8a002efc72a06420b4d02ce8f

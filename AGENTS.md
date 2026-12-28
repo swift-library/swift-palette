@@ -1,0 +1,41 @@
+## Package Route
+
+- Read `README.md` and `CONTRIBUTING.md` before editing.
+- Before changing versions, dependencies, packaging or release workflows, read
+  the [organization VERSIONING](https://github.com/swift-library/.github/blob/master/VERSIONING.md),
+  `.github/release.json` and, when present, `Documentation/Reference/Release.md`.
+- `.github/swift-package.json` declares CI validation, and `CONTRIBUTING.md`
+  names the required checks. Run the local checks in `CONTRIBUTING.md` before
+  handing off.
+- Read toolchain, platform and deployment minimums from `Package.swift` and
+  `.github/swift-package.json` instead of restating them.
+- When `Documentation/README.md` exists, read it before changing documentation,
+  and read the architecture documents it lists before changing package
+  structure.
+
+## Code Review Rules
+
+### Public claims
+
+- Flag README, DocC or release-note statements that the code, tests and CI do
+  not support: missing capabilities, existing behavior described as new, or
+  platforms CI does not build. Flag public prose that compares the package
+  with other projects or describes internal process. Safe path: state only
+  this package's verified behavior.
+
+### Public documentation
+
+- Flag a new public symbol without a documentation comment. Safe path:
+  document what the symbol does and how it fails.
+
+### Behavior and compatibility
+
+- Flag a change to public API or observable behavior, including color space
+  conversion accuracy, gamut mapping, tonal scale curves, contrast formulas,
+  quantization budgets, semantic swatch selection, products, and raised minimum
+  platform, Swift tools or toolchain versions, that lacks a test failing before
+  the change or a `CHANGELOG.md` entry under `## Unreleased` as the
+  [organization VERSIONING](https://github.com/swift-library/.github/blob/master/VERSIONING.md)
+  requires. Safe path: add the test, record the change, mark breaking changes
+  **Breaking** with the new minimums or upgrade path, and leave the version
+  bump to release preparation.

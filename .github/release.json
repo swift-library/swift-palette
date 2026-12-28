@@ -1,0 +1,14 @@
+{
+  "repository": "swift-library/swift-palette",
+  "version_file": "VERSION",
+  "version_pattern": "^([^\\n]+)\\n?$",
+  "changelog": "CHANGELOG.md",
+  "platforms": {
+    "macOS": [15, 26, 27],
+    "iOS": [18, 26, 27],
+    "tvOS": [18, 26, 27],
+    "watchOS": [11, 26, 27],
+    "visionOS": [2, 26, 27]
+  },
+  "minimum_swift": "6.3"
+}

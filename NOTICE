@@ -1,0 +1,10 @@
+swift-palette
+Copyright (c) 2026 Xudong Xu and the swift-library project authors
+
+Licensed under Apache License 2.0 with the Swift Runtime Library Exception
+(Apache-2.0 WITH Swift-exception). See LICENSE.txt for the complete terms.
+
+Contrast calculations include a clean-room implementation of the published
+WCAG 2.1 relative luminance ratio and APCA W3 0.0.98G-4g contrast equations.
+Before distributing public products making third-party APCA conformance claims,
+review applicable APCA/Myndex licensing and compliance terms.
